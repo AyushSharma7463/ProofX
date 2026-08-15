@@ -99,3 +99,4 @@ npm run dev
 3. Sign up as a company and define age/degree requirements.
 4. Scan the QR or open the verifier link and submit the token.
 5. View the pass/fail result without exposing raw user data.
+# RecordSphere-Multi-Category-Record-Manager
