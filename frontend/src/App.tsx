@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import AppShell from './components/AppShell';
 import ProtectedRoute from './components/ProtectedRoute';
-import { getRole, onAuthChange } from './api';
+import { getRole, getToken, onAuthChange } from './api';
 import AuthPage from './pages/AuthPage';
 import CompanyRequirements from './pages/CompanyRequirements';
 import NotificationsPage from './pages/NotificationsPage';
@@ -13,13 +13,6 @@ import VerificationResultPage from './pages/VerificationResultPage';
 import VerifyLandingPage from './pages/VerifyLandingPage';
 
 function HomeRedirect() {
-  const role = getRole();
-  if (role === 'company') {
-    return <Navigate to="/company/requirements" replace />;
-  }
-  if (role === 'user') {
-    return <Navigate to="/user/upload" replace />;
-  }
   return <Navigate to="/auth" replace />;
 }
 

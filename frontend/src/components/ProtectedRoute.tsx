@@ -13,6 +13,10 @@ export default function ProtectedRoute({ role }: ProtectedRouteProps) {
     return <Navigate to="/auth" replace />;
   }
 
+  if (!currentRole) {
+    return <Navigate to="/auth" replace />;
+  }
+
   if (currentRole !== role) {
     return <Navigate to={currentRole === 'company' ? '/company/requirements' : '/user/upload'} replace />;
   }

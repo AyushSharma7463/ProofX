@@ -57,6 +57,9 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}) {
 
   const response = await fetch(`${BASE_URL}${path}`, { ...options, headers });
   if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+      logout();
+    }
     const payload = await response.json().catch(() => ({}));
     throw new Error(payload.message || 'Request failed');
   }

@@ -52,6 +52,19 @@ export default function VerificationResultPage() {
         <ResultTile label="Status" value={result.status} positive={result.verified} />
       </div>
 
+      {result.photoData && (
+        <div className="rounded-[1.75rem] bg-slate-50 p-6">
+          <p className="text-xs uppercase tracking-[0.2em] text-teal-700">User Photo</p>
+          <div className="mt-4 flex justify-center">
+            <img
+              src={result.photoData}
+              alt="User photo from QR code"
+              className="max-h-48 max-w-full rounded-lg object-contain shadow-md"
+            />
+          </div>
+        </div>
+      )}
+
       <div className="rounded-[1.75rem] bg-slate-950 p-6 text-slate-100">
         <p className="text-xs uppercase tracking-[0.2em] text-teal-300">Verification summary</p>
         <div className="mt-4 space-y-3 text-sm text-slate-300">

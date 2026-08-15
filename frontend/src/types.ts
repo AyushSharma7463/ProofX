@@ -38,4 +38,5 @@ export interface VerificationResult {
   };
   verificationId?: string;
   chainReference?: string;
+  photoData?: string; // base64 encoded photo from QR
 }
